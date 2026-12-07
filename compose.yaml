@@ -1,0 +1,72 @@
+name: delta-plantcare-dev
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+      - /var/www/html/node_modules
+      - delta_plantcare_storage:/var/www/html/storage
+    ports:
+      - "127.0.0.1:18080:8000"
+    environment:
+      APP_ENV: local
+      APP_URL: http://localhost:18080
+      MAIL_MAILER: smtp
+      MAIL_HOST: mailpit
+      MAIL_PORT: 1025
+      MAIL_USERNAME: null
+      MAIL_PASSWORD: null
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: ${MYSQL_DATABASE:-plantcare}
+      DB_USERNAME: ${MYSQL_USER:-plantcare}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-plantcare-dev-password}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    command: sh -c "mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views && php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=8000"
+
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-plantcare}
+      MYSQL_USER: ${MYSQL_USER:-plantcare}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-plantcare-dev-password}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root-dev-password}
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - delta_plantcare_mysql:/var/lib/mysql
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:8025:8025"
+      - "127.0.0.1:1025:1025"
+
+  node:
+    image: node:22-bookworm-slim
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+    ports:
+      - "127.0.0.1:15173:5173"
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+
+networks:
+  default:
+    name: delta_plantcare_network
+
+volumes:
+  delta_plantcare_storage:
+  delta_plantcare_mysql:

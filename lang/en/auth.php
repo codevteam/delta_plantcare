@@ -1,0 +1,10 @@
+<?php
+
+return [
+    'login' => ['eyebrow' => 'Welcome back', 'title' => 'Sign in to Green Home', 'subtitle' => 'Use your mobile number, email, or username.', 'submit' => 'Sign in'],
+    'register' => ['eyebrow' => 'Create an account', 'title' => 'Create your account', 'subtitle' => 'Create an account to sync your local workspace.', 'submit' => 'Create account', 'has_account' => 'Already have an account?'],
+    'forgot' => ['eyebrow' => 'Password recovery', 'title' => 'Reset your password', 'subtitle' => 'We will send a recovery link to your email.', 'submit' => 'Send recovery link', 'link' => 'Forgot your password?'],
+    'reset' => ['eyebrow' => 'New password', 'title' => 'Set a new password', 'submit' => 'Save new password'],
+    'profile' => ['title' => 'Profile', 'eyebrow' => 'Account', 'subtitle' => 'Manage your account details and password.', 'details' => 'Account details', 'save' => 'Save details', 'change_password' => 'Change password', 'change_password_hint' => 'Leave this section blank to keep your current password.', 'update_password' => 'Update password'],
+    'identity' => 'Sign-in method', 'mobile' => 'Mobile number', 'mobile_number' => 'Mobile number', 'email' => 'Email', 'username' => 'Username', 'password' => 'Password', 'password_confirmation' => 'Confirm password', 'current_password' => 'Current password', 'name' => 'Name', 'country_code' => 'Country code', 'iran' => 'Iran', 'united_states' => 'United States', 'united_kingdom' => 'United Kingdom', 'germany' => 'Germany', 'france' => 'France', 'saudi_arabia' => 'Saudi Arabia', 'remember' => 'Remember me', 'invalid_credentials' => 'The sign-in details are incorrect.', 'invalid_identity' => 'The identity entered is invalid.', 'rate_limit' => 'Too many attempts. Please try again shortly.', 'reset_failed' => 'The recovery link is invalid or expired.', 'back_to_login' => 'Back to sign in', 'language_switcher' => 'Choose language', 'required' => 'Please complete this field.', 'field' => 'This field', 'account_created' => 'Your account has been created.', 'password_reset' => 'Your password has been updated.', 'reset_link_sent' => 'A recovery link has been sent.',
+];

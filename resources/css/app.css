@@ -1,0 +1,175 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Keep every modal in the viewport center, regardless of its trigger location. */
+dialog[open] {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+    max-width: calc(100vw - 2rem);
+    max-height: calc(100vh - 2rem);
+    overflow: auto;
+}
+
+dialog[open].task-action-dialog {
+    width: min(32rem, calc(100vw - 2rem));
+}
+
+[data-local-dialog].flex,
+[role='dialog'][aria-modal='true'].flex {
+    display: grid;
+    place-items: center;
+}
+
+/* Keep top-level page titles consistent across the application. */
+main h1.text-3xl { color: #047857; }
+main section.bg-emerald-900 h1.text-3xl { color: #fff; }
+
+/* Keep task actions aligned on dashboard cards. */
+main article details > summary,
+main article form[data-offline-mutation='care_task'] button[type='submit'] {
+    display: inline-flex;
+    min-width: 7rem;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+}
+
+main article .task-action-group {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+main article .task-action-group > form,
+main article .task-action-group > details,
+main article .task-action-group > button {
+    width: 100%;
+    min-width: 0;
+}
+
+main article .task-action-group > form button,
+main article .task-action-group > button,
+main article .task-action-group > details > summary {
+    width: 100%;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+/* Newspaper-like task cards: in RTL the plant image ends on the left,
+   while in LTR it ends on the right. */
+main article > .order-2.min-w-0.flex-1 { order: 1; }
+main article > .order-1.h-20.w-20 { order: 2; }
+
+/* Form controls need an explicit border in Tailwind v4. */
+input:not([type='checkbox']):not([type='radio']):not([type='file']),
+select,
+textarea {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.625rem;
+    background: #fff;
+    color: #1c1917;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.75rem;
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+input:not([type='checkbox']):not([type='radio']):not([type='file']):hover,
+select:hover,
+textarea:hover {
+    border-color: #94a3b8;
+}
+
+input:not([type='checkbox']):not([type='radio']):not([type='file']):focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #059669;
+    box-shadow: 0 0 0 3px rgb(16 185 129 / 16%);
+}
+
+input[type='checkbox'], input[type='radio'] {
+    accent-color: #047857;
+    min-width: 1rem;
+    min-height: 1rem;
+}
+
+input[type='file'] {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    border-radius: 0.625rem;
+    padding: 0.5rem;
+}
+
+.season-month { display: block; cursor: pointer; border-radius: 0.75rem; padding: 0.25rem; transition: background-color 150ms ease, border-color 150ms ease; }
+.season-month-checkbox { position: absolute; opacity: 0; pointer-events: none; }
+.season-month:focus-within { outline: 2px solid #2563eb; outline-offset: 2px; }
+.season-month-content { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 0.5rem; border-radius: 0.625rem; padding: 0.75rem; text-align: start; }
+.season-month-content span:last-child { font-size: 0.75rem; font-weight: 600; }
+@media (max-width: 375px) {
+    .season-month-content { flex-wrap: wrap; justify-content: flex-start; row-gap: 0.25rem; padding: 0.5rem; }
+}
+.season-month:has(.season-month-checkbox:checked) { border-color: #fed7aa; background: #fff7ed; color: #9a3412; }
+.season-month:not(:has(.season-month-checkbox:checked)) { border-color: #bae6fd; background: #f0f9ff; color: #075985; }
+.season-month:has(.season-month-checkbox:checked) .season-month-content { background: #ffedd5; }
+.season-month:not(:has(.season-month-checkbox:checked)) .season-month-content { background: #e0f2fe; }
+.season-warm { border: 1px solid #fed7aa; background: #fff7ed; color: #9a3412; }
+.season-warm button { background: #ffedd5; }
+.season-cold { border: 1px solid #bae6fd; background: #f0f9ff; color: #075985; }
+.season-cold button { background: #e0f2fe; }
+
+.interactive-tour-target {
+    position: relative !important;
+    z-index: 71 !important;
+    outline: 3px solid #34d399;
+    outline-offset: 4px;
+    border-radius: 0.625rem;
+    box-shadow: 0 0 0 9999px rgb(28 25 23 / 28%);
+}
+
+.multi-calendar-picker { position: relative; display: block; width: 100%; min-width: 0; }
+.multi-calendar-picker .pdp { width: 100%; font-family: inherit; }
+.multi-calendar-picker .pdp .pdp-label { display: none !important; }
+.multi-calendar-picker .pdp .pdp-group { position: relative; display: flex; align-items: stretch; width: 100%; gap: 0; }
+.multi-calendar-picker .pdp .pdp-group .pdp-input { display: block; width: 100%; height: 2.75rem; min-height: 2.75rem; padding: 0.625rem 3rem 0.625rem 0.75rem; border: 1px solid #cbd5e1 !important; border-radius: 0.625rem !important; background: #fff !important; color: #1c1917; font-family: inherit; font-size: 0.9375rem; line-height: 1.5; text-align: start; direction: ltr; }
+.multi-calendar-picker .pdp .pdp-group .pdp-input:hover { border-color: #94a3b8 !important; }
+.multi-calendar-picker .pdp .pdp-group .pdp-input:focus { position: relative; z-index: 2; border-color: #059669 !important; outline: none; box-shadow: 0 0 0 3px rgb(16 185 129 / 16%); }
+.multi-calendar-picker .pdp .pdp-group .pdp-icon,
+.multi-calendar-picker .pdp .pdp-group .pdp-icon.pdp-inside { position: absolute; top: 50%; right: 0.25rem; z-index: 3; width: 2.5rem; height: 2.5rem; max-height: none; padding: 0; transform: translateY(-50%); color: #78716c; background: transparent !important; border: 0 !important; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.multi-calendar-picker .pdp .pdp-group .pdp-icon:hover { color: #047857; }
+.multi-calendar-picker .pdp .pdp-group .pdp-icon svg { width: 1.125rem; height: 1.125rem; }
+.multi-calendar-picker .pdp-picker { max-width: 100%; }
+
+.fc { --fc-border-color: #e7e5e4; --fc-button-bg-color: #047857; --fc-button-border-color: #047857; --fc-button-hover-bg-color: #065f46; --fc-today-bg-color: #ecfdf5; display: block; min-height: 32rem; font-family: inherit; }
+.fc .fc-view-harness { min-height: 25rem; }
+.fc table { width: 100%; border-collapse: collapse; }
+.fc th, .fc td { border: 1px solid var(--fc-border-color); }
+.fc .fc-scrollgrid { border: 1px solid var(--fc-border-color); }
+.fc .fc-daygrid-day-frame { min-height: 5rem; }
+.fc .fc-toolbar-title { font-size: 1rem; font-weight: 700; }
+.fc .fc-button { border-radius: 0.5rem; font-weight: 600; }
+.fc .fc-event { border: 0; border-radius: 0.35rem; padding: 0.1rem 0.25rem; }
+.fc .task-watering { background: #0ea5e9; }
+.fc .task-fertilizing { background: #d97706; }
+.fc .task-other { background: #78716c; }
+.fc .task-postponed { background: #0284c7; }
+.fc .task-completed { opacity: 0.55; text-decoration: line-through; }
+
+/* Long plant names and task notes must not squeeze task cards on narrow screens. */
+main article { min-width: 0; overflow-wrap: anywhere; }
+main article h2 { min-width: 0; overflow-wrap: anywhere; }
+main article [data-calendar-task-id], main article [data-calendar-task-client-uuid] { min-width: 0; overflow-wrap: anywhere; }
+main article button, main article summary { min-height: 2.75rem; }
+@media (max-width: 639px) {
+    main article details form { width: min(18rem, calc(100vw - 2rem)); }
+}
