@@ -15,6 +15,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: vars.PRODUCTION_DEPLOY == 'true'
     name: Deploy to khunesabz.ir
     runs-on: ubuntu-latest
     timeout-minutes: 10
