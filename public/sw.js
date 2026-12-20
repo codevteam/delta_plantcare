@@ -1,4 +1,4 @@
-const CACHE = 'plantcare-shell-build-20261207182452443';
+const CACHE = 'plantcare-shell-build-20261220084922995';
 const APP_SHELL = ['/dashboard', '/manifest.webmanifest', '/icons/plantcare-192.svg', '/icons/plantcare-512.svg'];
 
 self.addEventListener('install', (event) => {
